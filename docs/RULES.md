@@ -1,0 +1,1 @@
+A game hides a whole number from 0 to 999. You may guess at most 12 times. After each guess you are told whether the hidden number is higher or lower than it. Fewer guesses is better; a number not found in 12 counts as 13.
