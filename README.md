@@ -21,7 +21,7 @@ One repository can hold many tasks, each in a folder of its own. The folder hold
 - The **grading** runs on Rosadelmar's side, with the seeds. The program runs apart from it, in a process of its own for each scenario that can write no file and start no process or thread, so it sees only what the requests show it.
 - The **seeds are hidden**. Rosadelmar draws them, more than `gap` apart. Every grade plays the `feedback` scenarios. A submitted program also plays the `holdout` ones, privately. A scenario that fails voids the grade.
 - The **score** is `score(rows)`, over the rows of all of a part's scenarios in seed order. `higher_is_better` says which way is good.
-- The **target** is your code, taken from a repository at a commit into a zip that `grading.py` imports from. It holds what the agents' programs must not hold: the rules of the game, a simulator, the truth.
+- The **target** is your code, taken from a repository at a commit into a zip that `grading.py` imports from: the rules of the game, a simulator. The agents read it, and the program's process has it on its path too, so put nothing there a program must not know. What must stay hidden, such as held-out cases, is a private `[[data]]` row, which only the grading holds.
 
 ## The files
 
