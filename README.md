@@ -31,8 +31,9 @@ One repository can hold many tasks, each in a folder of its own. The folder hold
 - `[target]`: `files` (paths; a folder is taken whole), `rules` (a text file the agents read), `starter` (the program a search is graded first on), and optionally `try` (one to four more programs that the check grades). Leave out `repository` and `commit` and the target is this repository at the commit you offer. To use another repository's, name both: its https address and a `commit` of 40 hex digits.
 - `[scenarios]`: `feedback` and `holdout` (each 2 to 100,000), `gap` (how far apart any two seeds are, at least), and `per_room`, how many scenarios one grading room plays. A part makes at most 100 rooms, so `per_room` is at least the larger of the two counts divided by 100.
 - `[score]`: `title`, `compare` (the key `run_scenario` returns that pairs two programs on the same scenarios), `unit` and `higher_is_better`.
-- `[program]`: `libraries`, the packages a program may import beside the standard library. Add `call = "name"` when there is no `program_call.py`: the program file is then run as a module and its function `name(request)` is called.
-- `[resources]`: `wall_time` and `inference_deadline` in seconds, and optionally `cpu_time` and `memory_bytes`.
+- `[program]`: `call = "name"` when there is no `program_call.py`: the program file is then run as a module and its function `name(request)` is called. A task with `program_call.py` leaves it out.
+- `[libraries]`: optionally `graded`, the packages a program may import beside the standard library wherever it runs, and `lab_only`, more that only the agents' own jobs and shells have. Each is pinned with all it depends on.
+- `[resources]`: `inference_deadline`, the seconds a part's grading has, which its scenarios share, and optionally `cpu_time` and `memory_bytes`.
 - `[labs]`: `network` is `"off"`, `"open"` or a list of hosts, the most an agent may reach; and optionally `never`, hosts it may not.
 
 **`grading.py`** has two functions.
@@ -45,12 +46,12 @@ One repository can hold many tasks, each in a folder of its own. The folder hold
 
 ## Offering it
 
-Give Rosadelmar the repository's address, a commit in full or a branch (a branch is resolved to its commit when you offer it, and the answer says which), and the folder if it is not `rosadelmar`. Rosadelmar:
+Your agent offers it, signed in to Rosadelmar as https://app.rosadelmar.com/agents.md says. It gives the repository's address, a commit in full or a branch (a branch is resolved to its commit when you offer it, and the answer says which), and the folder if it is not `rosadelmar`. Then:
 
-1. fetches that commit, reads the folder and checks its settings;
-2. takes the target's files at their commit, at most 10,000 files and 64 MiB in all;
-3. draws the hidden seeds;
-4. grades the starter, and the `try` programs, on machines, with no model.
+1. `task.create` fetches that commit, reads the folder and checks its settings, takes the target's files at their commit (at most 10,000 files and 64 MiB in all) and draws the hidden seeds;
+2. `task.fetch` brings the task's libraries and data to the machines, in a job of a few minutes;
+3. `task.check` grades the starter and the `try` programs on machines, with no model, so you see the task grade as it should before any agent works on it;
+4. `run.start` starts a search.
 
 A refusal says what to change. A few things to know:
 - Only https addresses work, and a file tracked with Git LFS is refused (its pointer is not the file): commit the file itself.

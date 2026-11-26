@@ -30,13 +30,13 @@ compare = "guesses"
 unit = "guesses"
 higher_is_better = false
 
-[program]
-# A program may import these, beside the standard library.
-libraries = ["numpy"]
+[libraries]
+# What a program may import beside the standard library, wherever it runs: its grades' rooms and
+# its labs' jobs and shells. `lab_only` names more that only labs have, such as pytest.
+graded = ["numpy"]
 
 [resources]
-# Seconds for a grading run, which its scenarios share, and for the program's answers.
-wall_time = 120
+# Seconds a part's grading has, which its scenarios share, and the CPU seconds it may use.
 inference_deadline = 60
 cpu_time = 120
 
